@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferris Quest — La Légende du Borrow Checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/battle.css">
+<link rel="stylesheet" href="css/forge.css">
+</head>
+<body>
+<div id="game">
+
+  <!-- Titre -->
+  <section id="s-title" class="screen">
+    <div class="title-wrap">
+      <canvas id="title-bg" class="px"></canvas>
+      <div class="title-inner">
+        <div class="logo"><span class="l1">FERRIS</span><span class="l2">QUEST</span></div>
+        <div class="subtitle">★ La Légende du Borrow Checker ★</div>
+        <div class="title-sprites"><img id="t-hero" class="px" alt=""><span class="vs">VS</span><img id="t-mon" class="px" alt=""></div>
+        <button class="press" id="press"><span class="clavier">▶ APPUIE SUR ENTRÉE</span><span class="tactile">▶ TOUCHE POUR JOUER</span></button>
+        <div class="title-menu" id="title-menu" hidden></div>
+      </div>
+      <div class="title-foot">CAMPAGNE RUST · MODULES 1 À 6 + PROTOCOLE TCP</div>
+    </div>
+  </section>
+
+  <!-- Carte -->
+  <section id="s-map" class="screen">
+    <div class="win hud">
+      <img id="hud-face" class="px" alt="">
+      <div class="hud-rank">
+        <div class="lvtag" id="hud-lv"></div>
+        <div class="rname" id="hud-rname"></div>
+        <div class="xpbar"><i id="hud-xp"></i></div>
+        <div class="tiny" id="hud-xptxt"></div>
+      </div>
+      <div class="hud-stats"><span>⭐ <b id="hud-stars"></b></span><span>🏅 <b id="hud-badges"></b></span></div>
+      <div class="hud-btns">
+        <button class="icon-btn" id="btn-title" title="Écran titre">⌂</button>
+        <button class="icon-btn" id="btn-opts" title="Options (Échap)">⚙</button>
+      </div>
+    </div>
+    <div class="map-frame">
+      <div id="map-wrap">
+        <canvas id="map-cv" class="px"></canvas>
+        <div id="map-nodes"></div>
+        <div id="map-hero"><div class="flip"><img class="px" alt=""></div></div>
+      </div>
+    </div>
+    <div class="map-bottom">
+      <div class="win" id="node-info"></div>
+      <div class="map-side">
+        <button class="pbtn gold" id="btn-arena">⏱ Arène</button>
+        <button class="pbtn dark" id="btn-dojo">🥋 Dojo</button>
+        <button class="pbtn dark" id="btn-ach">🏆 Succès</button>
+      </div>
+    </div>
+    <div class="keys"><b>←</b><b>→</b> se déplacer · <b>ENTRÉE</b> entrer · <b>G</b> grimoire · <b>A</b> arène · <b>D</b> dojo · <b>S</b> succès</div>
+  </section>
+
+  <!-- Dialogue / leçon -->
+  <section id="s-dialog" class="screen">
+    <div class="dlg-stage" id="dlg-stage">
+      <img id="dlg-sensei" class="px" alt="">
+      <img id="dlg-mon" class="px" alt="">
+      <div class="dlg-chip" id="dlg-chip"></div>
+      <button class="pbtn dark small" id="dlg-skip">Passer ⏭</button>
+    </div>
+    <div class="win dlg-box" id="dlg-box">
+      <div class="nametag" id="dlg-name"></div>
+      <div class="dlg-text" id="dlg-text"></div>
+      <div class="dlg-extra" id="dlg-extra"></div>
+      <div class="dlg-actions" id="dlg-actions"></div>
+      <div class="dlg-foot"><button class="pbtn dark small" id="dlg-prev">◀ Retour</button><span class="tiny">Entrée / clic pour continuer</span></div>
+      <div class="dlg-next" id="dlg-next">▼</div>
+    </div>
+  </section>
+
+  <!-- Combat -->
+  <section id="s-battle" class="screen">
+    <div class="stage" id="stage">
+      <div class="win plate hero-plate"><div class="pname">FERRIS <span id="b-lv"></span></div><div class="hearts" id="b-hearts"></div></div>
+      <div class="win plate mon-plate"><div class="pname" id="b-mname"></div><div class="hpbar" id="b-hp"></div></div>
+      <div class="b-center" id="b-center"></div>
+      <div class="shad" id="shad-hero"></div><div class="shad" id="shad-mon"></div>
+      <img id="b-hero" class="px sprite hero idle" alt="">
+      <img id="b-mon" class="px sprite mon idle" alt="">
+      <canvas id="fx"></canvas>
+      <div id="floaters"></div>
+      <div class="banner" id="b-banner"></div>
+      <button class="icon-btn" id="b-pause" title="Pause (Échap)">II</button>
+    </div>
+    <div class="win cmd" id="cmd">
+      <div class="cmd-head"><span class="tag" id="q-tag"></span><span class="tag mut" id="q-count"></span></div>
+      <div class="speed hide" id="q-speed"><span>⚡ BONUS</span><div class="track"><i></i></div></div>
+      <div class="q-text" id="q-text"></div>
+      <div id="q-code"></div>
+      <div id="q-area"></div>
+      <div class="q-res" id="q-res"></div>
+    </div>
+    <div class="keys"><b>↑</b><b>↓</b> choisir · <b>1-4</b> raccourcis · <b>ENTRÉE</b> valider / continuer · <b>ÉCHAP</b> pause</div>
+  </section>
+</div>
+
+<div id="modal-root"></div>
+<div id="ach-root"></div>
+<div id="warn"><div class="warn-bar top"></div><div class="warn-txt">⚠ WARNING ⚠</div><div class="warn-sub" id="warn-sub"></div><div class="warn-bar bot"></div></div>
+<div id="wipe"></div>
+<div id="crt"></div>
+
+<!-- moteur -->
+<script src="js/core.js"></script>
+<!-- contenu : un fichier par module -->
+<script src="data/module1-ecosysteme.js"></script>
+<script src="data/module2-expressions.js"></script>
+<script src="data/module3-ownership.js"></script>
+<script src="data/module4-types-algebriques.js"></script>
+<script src="data/module5-erreurs.js"></script>
+<script src="data/module6-traits.js"></script>
+<script src="data/boss-reseau.js"></script>
+<script src="data/story.js"></script>
+<script src="data/chantier-tcp.js"></script>
+<!-- jeu -->
+<script src="js/sprites.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/title.js"></script>
+<script src="js/map.js"></script>
+<script src="js/dialog.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/results.js"></script>
+<script src="js/forge-moteur.js"></script>
+<script src="js/forge.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
